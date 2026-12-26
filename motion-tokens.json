@@ -1,0 +1,1 @@
+{"durationMs":{"quick":100,"fast":180,"base":320,"slow":560,"stage":740},"easing":{"standard":"cubic-bezier(.2,.8,.2,1)","exit":"cubic-bezier(.4,0,1,1)"},"distancePx":{"micro":7,"reveal":20,"hero":22},"staggerMs":{"step":55,"cap":165},"reducedMotion":"Disable decorative animation; keep all content and controls visible."}

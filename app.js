@@ -1,25 +1,33 @@
 const projects=[
-{id:'voice',cat:['ai','operations'],kind:'Conversational AI',status:'Capstone · tested scenarios',title:"Tasty’s AI Voice Receptionist",desc:'A voice-powered restaurant receptionist designed to answer questions, record orders, check availability and confirm table reservations.',tools:['Retell AI','n8n','Google Sheets','Gmail'],problem:'Busy restaurants can miss calls, lose order details or promise the same reservation slot twice.',solution:'Built a voice receptionist with three custom functions connected to n8n webhooks. It collects and reads back order details, checks availability before promising a table, and records confirmed orders and bookings.',features:['Customer FAQs and order support','Availability checking before confirmation','Order and reservation tracking','Email confirmations and double-booking prevention'],outcome:'I tested a pickup order and a reservation. When I requested the same slot again, the receptionist declined the second booking.',note:' The browser demonstration below recreates the reservation logic with fictional data; it is not the Retell voice service.',links:[]},
+{id:'voice',cat:['ai','operations'],kind:'Conversational AI',status:'Capstone · tested scenarios',title:"Tasty’s AI Voice Receptionist",desc:'A voice-powered restaurant receptionist designed to answer questions, record orders, check availability and confirm table reservations.',tools:['Retell AI','n8n','Google Sheets','Gmail'],problem:'Busy restaurants can miss calls, lose order details or promise the same reservation slot twice.',solution:'Built a voice receptionist with three custom functions connected to n8n webhooks. It collects and reads back order details, checks availability before promising a table, and records confirmed orders and bookings.',features:['Customer FAQs and order support','Availability checking before confirmation','Order and reservation tracking','Email confirmations and double-booking prevention'],outcome:'I tested a pickup order and a reservation. When I requested the same slot again, the receptionist declined the second booking.',note:'The browser demonstration below recreates the reservation logic with fictional data; it is not the Retell voice service.',links:[]},
 {id:'telegram',cat:['ai','operations'],kind:'AI productivity',status:'Built · documented tests',title:'AI Personal Assistant on Telegram',desc:'A personal assistant that brings email and calendar management into one conversational interface, with confirmations for sensitive actions.',tools:['n8n','Gemini','Telegram','Gmail','Calendar'],problem:'Checking emails, planning events and rescheduling appointments across different apps takes time away from clinical and business work.',solution:'Designed a Telegram assistant using Gemini, n8n tools and chat-specific memory. Calendar and email actions are conversational, with explicit confirmation before sensitive changes.',features:['Email summaries and draft replies','Calendar lookup and event creation','Rescheduling and deletion confirmations','Date handling in Africa/Lagos timezone'],outcome:'I tested email and calendar actions. One reply test did not return a confirmation, so that path still needs verification.',note:'The interactive preview uses mock email and calendar records. It never accesses or modifies a real account.',links:[]},
 {id:'realty',cat:['ai','operations'],kind:'Customer-facing AI',status:'Fictional assessment demo',title:'Evolve Realty Telegram Chatbot',desc:'A property-assistance chatbot designed around structured property records, FAQ lookup and truthful availability responses.',tools:['Telegram','n8n','Gemini','Google Sheets'],problem:'Property enquiries require relevant listings and accurate availability, without inventing prices or presenting sold properties as available.',solution:'Built an assessment workflow linking Telegram and Gemini with a fictional Google Sheets property catalogue and FAQ data. The agent is designed to use only recorded details and exclude unavailable listings.',features:['Property search by location, type and budget','FAQ and viewing-enquiry guidance','Source-grounded responses','Separation of active and unavailable listings'],outcome:'I documented the workflow and FAQ test runs. The export remains a draft. The preview uses a small fictional catalogue.',note:'All properties and prices shown in the interactive preview are fictional; no payments, leads or real bookings are collected.',links:[]},
 {id:'tracker',cat:['health','operations','ai'],kind:'Healthcare operations',status:'Workflow design',title:'Provider Tracking & Reporting System',desc:'A structured tracking workflow for healthcare providers, location mapping, reporting, overdue tasks and programme visibility.',tools:['Airtable','Make.com','Forms','Dashboards'],problem:'Fragmented provider records make it difficult for programme teams to track reporting status and follow up reliably.',solution:'Designed and configured an Airtable-based workflow connecting provider records with location, LGA, cluster and status. Built reminder and follow-up logic with an operational dashboard for overdue activities.',features:['Structured provider records','Status, location and cluster views','Overdue reporting and follow-up logic','Management visibility and notifications'],outcome:'I organised the tracker around reporting status so coordinators could identify outstanding reports and assign follow-up.',note:'Interactive demonstration is an illustrative browser-only dashboard with fictional provider IDs. It does not use real healthcare records.',links:[]},
 {id:'telehealth',cat:['health','operations'],kind:'Digital health service design',status:'Documented workflow',title:'Virtual Consultation & Telehealth Workflow',desc:'An implementation blueprint that connects intake, scheduling, preparation, virtual consultations and follow-up.',tools:['Telehealth','Process mapping','SOPs','Patient journey'],problem:'Successful virtual care requires more than a video call. Staff need defined responsibilities, scheduling, privacy and follow-up processes.',solution:'Created a telehealth consultation workflow covering appointment scheduling, pre-consultation preparation, clinician review, consultation, documentation, patient education and follow-up.',features:['Patient journey and staff roles','Appointment readiness and reminders','Privacy and identity checks','Follow-up, documentation and feedback'],outcome:'A documented workflow and telehealth support portfolio provide planning and staff enablement materials. Implementation outcomes are not independently measured.',note:'The preview is a simulated administrative workflow, not a clinical tool or medical advice service.',links:[]},
 {id:'programme',cat:['health','operations'],kind:'Public health practice',status:'Professional experience',title:'PHC & Immunisation Programme Reporting',desc:'Frontline programme monitoring, recurring root-cause analysis, reporting and healthcare worker capacity building.',tools:['DHIS2','ODK','REDCap','Root-cause analysis'],problem:'Programme implementation requires reliable reporting, identification of operational gaps and practical follow-up with frontline teams.',solution:'Prepared recurring PHC and immunisation root-cause analysis and monthly immunisation reports. Supported reviews, corrective action discussions, and training of nurses and CHEWs.',features:['Routine reporting and documentation','Identification of implementation challenges','Training and knowledge-sharing','Operational follow-up and accountability'],outcome:'I used the reports to identify gaps, discuss corrective actions and agree follow-up with frontline teams.',note:'The demonstration shows an example reporting review with hypothetical operational issues, not actual clinic data.',links:[]}
 ];
-
-
+projects[0].links=[['View receptionist workflow','voice.png']];
+projects[1].links=[['View assistant workflow','assistant.png']];
+projects[2].links=[['View property workflow','realty.jpg']];
+projects.find(p=>p.id==='tracker').links=[['Provider reporting dashboard (redacted)','evidence/provider-dashboard.webp']];
+projects.find(p=>p.id==='telehealth').links=[['Related patient appointment reminder setup','evidence/patient-reminder.webp']];
+projects.find(p=>p.id==='voice').links.push(['Retell manual reservation test (cropped)','evidence/retell-reservation-test.webp']);
 
 projects.unshift(projects.splice(3,1)[0]);
 projects.splice(2,0,{id:'fitness',cat:['fitness','ai'],kind:'Conversational design',status:'Reconstructed preview',title:'Fitness Trainer Agent',desc:'I developed a fitness trainer agent in Voiceflow. Try a sample conversation that turns a training preference into a structured session outline.',tools:['Voiceflow','Conversation design'],problem:'A broad request like “Help me plan a session” leaves the trainer guessing about the person’s priorities and available time.',solution:'I built the original agent in Voiceflow. For this portfolio, I recreated a short interaction with two decisions. The visitor chooses a focus and a time limit, then reviews a proposed outline.',features:['Choose mobility or strength as a focus','Compare short and longer sessions','Change one preference and regenerate the outline'],outcome:'The preview illustrates how the conversation can narrow a broad request into a manageable plan. It runs locally and does not collect personal health information.',note:'This is a new illustrative reconstruction. The original Voiceflow deployment is not connected.',links:[]});
 const tags=a=>'<div class="tags">'+a.map(v=>'<span>'+v+'</span>').join('')+'</div>';
-const mock=(id)=>{const header=t=>'<div class="mock-head"><i></i>'+t+'<small style="margin-left:auto">Illustrative preview</small></div>';let previews={
-fitness:header('Fitness trainer')+'<div class="bubble">What would you like to focus on today?</div><div class="bubble user">Mobility. I have 15 minutes.</div><div class="mock-row">Warm-up · Mobility · Cool-down</div><small>Voiceflow project · Reconstructed example</small>',voice:header('Tasty’s Receptionist')+'<div class="voice-wave">'+[18,33,48,24,55,39,63,27,42,18,35,54,22,12].map(h=>'<i style="height:'+h+'px"></i>').join('')+'</div><div class="mock-row"><span>Table reservation · 4 guests</span><span class="pill">Available</span></div><div class="mock-row">Confirmation required before booking</div>',
-telegram:header('Personal Assistant')+'<div class="bubble user">What is on my calendar today?</div><div class="bubble">You have a project review at 10:00 and a planning session at 14:00.</div><div class="mock-row">Email • Calendar • Confirmations</div>',
-realty:header('Property assistant')+'<div class="bubble user">3-bedroom in Lekki under ₦90m</div><div class="mock-row"><b>Lekki apartment</b><span class="pill">Available</span></div><div class="mock-row">3 bedrooms <b>₦85,000,000</b></div><small>Fictional example listing</small>',
-tracker:header('Provider reporting')+'<div class="mock-metrics"><div><small>Provider records</small><strong>12</strong></div><div><small>Due</small><strong>3</strong></div><div><small>Submitted</small><strong>9</strong></div></div><div class="mock-row">Provider P-003 <span class="pill">Submitted</span></div><div class="mock-row">Provider P-008 <b>Follow up</b></div><small>Sample records only</small>',
-telehealth:header('Virtual care journey')+'<div class="mock-row">Patient intake <span class="pill">Complete</span></div><div class="mock-row">Appointment confirmation <span class="pill">Complete</span></div><div class="mock-row">Virtual consultation <b>Next</b></div><div class="mock-row">Follow-up plan <small>Pending</small></div>',
-programme:header('Programme review')+'<div class="mock-row"><b>Reporting readiness</b><span class="pill">Review</span></div><div class="mock-row">Delayed reports <b>Investigate</b></div><div class="mock-row">Staff training <b>Plan</b></div><div class="mock-row">Follow-up <b>Assign owner</b></div>'};return '<div class="mock">'+previews[id]+'</div>'};
-const render=(filter='all')=>{document.getElementById('projects').innerHTML=projects.filter(p=>filter==='all'||p.cat.includes(filter)).map(p=>'<article class="project"><div class="project-visual '+p.id+'">'+(p.links.length?'<img loading="lazy" src="'+p.links[0][1]+'" alt="'+p.title+' workflow screenshot">':mock(p.id))+'</div><div class="project-body"><div class="project-meta"><span>'+p.kind+'</span><span class="status">'+p.status+'</span></div><h3>'+p.title+'</h3><p>'+p.desc+'</p>'+tags(p.tools)+'<div class="actions"><button class="button primary" data-project="'+p.id+'">View case & try demo</button>'+(p.links.length?'<a class="button secondary" href="'+p.links[0][1]+'" target="_blank" rel="noopener">View workflow</a>':'')+'</div></div></article>').join('')};
+const leads={
+tracker:'Which providers still need a follow-up? Filter a sample reporting queue by submission status.',
+voice:'See how a restaurant receptionist checks availability before confirming a table and handles a second request for the same slot.',
+fitness:'Choose a training goal and session length to explore a reconstruction of my Voiceflow trainer.',
+telegram:'Review an email draft or a proposed calendar change before the assistant takes action.',
+realty:'Search a fictional property catalogue by location, budget and transaction type. Only available listings appear.',
+telehealth:'Follow a virtual visit from intake to handover and see where the care team takes responsibility.',
+programme:'Explore how I investigate reporting delays, identify gaps and assign follow-up in immunisation programmes.'
+};
+const ordered=['tracker','telehealth','programme','voice','telegram','realty','fitness'].map(id=>projects.find(p=>p.id===id));
+const render=(filter='all')=>{document.getElementById('projects').innerHTML=ordered.filter(p=>filter==='all'||p.cat.includes(filter)).map(p=>
+'<article class="project"><div class="discipline">'+(p.links.length?'<a class="previewLink" href="'+p.links[0][1]+'" target="_blank" rel="noopener"><img src="'+p.links[0][1]+'" alt="'+p.title+'"><span>View snapshot</span></a>':'')+''+p.kind+'<small>'+p.status+'</small></div><div><h3>'+p.title+'</h3><p>'+leads[p.id]+'</p></div><button class="button secondary" data-project="'+p.id+'" aria-label="Explore '+p.title+'">Explore case</button></article>').join('')};
 const dialog=document.getElementById('case-dialog'), content=document.getElementById('case-content');
 let active=null,bookings=new Set(),pending=null,step=0;
 const demoMarkup=id=>{
@@ -33,7 +41,7 @@ if(id==='tracker')return options('request','Provider reporting status',['All rec
 if(id==='telehealth')return '<p>Follow a sample appointment from scheduling through administrative follow-up.</p><button id="run" class="button primary">Start workflow</button> <button id="reset" class="button secondary">Reset</button>'+common;
 return options('request','Review a sample operational issue',['Late routine reports','Staff training gap','Incomplete programme records'])+'<button class="button primary" id="run">Review issue</button>'+common;
 };
-function show(id){active=projects.find(p=>p.id===id);if(!active)return;const p=active;bookings=new Set();pending=null;step=0;content.innerHTML='<div class="case-intro"><div class="project-meta"><span>'+p.kind+'</span><span class="status">'+p.status+'</span></div><h2 id="case-title">'+p.title+'</h2><p>'+p.desc+'</p>'+tags(p.tools)+'</div><div class="case-cols"><section><h3>The challenge</h3><p>'+p.problem+'</p></section><section><h3>My solution</h3><p>'+p.solution+'</p></section><section><h3>Key tasks</h3><ul>'+p.features.map(x=>'<li>'+x+'</li>').join('')+'</ul></section><section><h3>What I delivered</h3><p>'+p.outcome+'</p></section></div><section class="demo"><h3>Try an interactive demonstration</h3><p>'+p.note+'</p>'+demoMarkup(id)+'</section>'+(p.links.length?'<section class="evidence"><h3>Original project materials</h3><div class="evidence-links">'+p.links.map(l=>'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>').join('')+'</div><p style="margin-top:10px;font-size:.85rem">Open the original workflow screenshot in a new tab.</p></section>':'');content.onchange=()=>{pending=null;const c=document.getElementById("confirm");if(c)c.disabled=true;output("Selection changed. Run the check again.");};dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('run').onclick=run;const confirm=document.getElementById('confirm');if(confirm)confirm.onclick=confirmAction;const reset=document.getElementById('reset');if(reset)reset.onclick=()=>{step=0;document.getElementById('run').textContent='Start workflow';document.getElementById('run').disabled=false;output('Workflow reset.');};};
+function show(id){active=projects.find(p=>p.id===id);if(!active)return;const p=active;bookings=new Set();pending=null;step=0;content.innerHTML='<div class="case-intro"><div class="project-meta"><span>'+p.kind+'</span><span class="status">'+p.status+'</span></div><h2 id="case-title">'+p.title+'</h2><p>'+p.desc+'</p>'+tags(p.tools)+'</div><div class="case-cols"><section><h3>The challenge</h3><p>'+p.problem+'</p></section><section><h3>My solution</h3><p>'+p.solution+'</p></section><section><h3>Key tasks</h3><ul>'+p.features.map(x=>'<li>'+x+'</li>').join('')+'</ul></section><section><h3>What I delivered</h3><p>'+p.outcome+'</p></section></div><section class="demo"><h3>Try an interactive demonstration</h3><p>'+p.note+'</p>'+demoMarkup(id)+'</section>'+(p.links.length?'<section class="evidence"><h3>Project snapshots</h3><p class="evidence-note">Selected workflow designs and test records. Some details are hidden for privacy.</p><div class="case-evidence-grid">'+p.links.map(l=>'<a class="case-evidence-card" href="'+l[1]+'" target="_blank" rel="noopener"><img loading="lazy" src="'+l[1]+'" alt="'+l[0]+'"><span>'+l[0]+'</span><small>View full snapshot</small></a>').join('')+'</div></section>':'');content.onchange=()=>{pending=null;const c=document.getElementById("confirm");if(c)c.disabled=true;output("Selection changed. Run the check again.");};dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('run').onclick=run;const confirm=document.getElementById('confirm');if(confirm)confirm.onclick=confirmAction;const reset=document.getElementById('reset');if(reset)reset.onclick=()=>{step=0;document.getElementById('run').textContent='Start workflow';document.getElementById('run').disabled=false;output('Workflow reset.');};};
 const val=id=>document.getElementById(id).value;
 const output=s=>document.getElementById('result').textContent=s;
 function run(){let id=active.id;const btn=document.getElementById('confirm');if(btn)btn.disabled=true;pending=null;
@@ -49,19 +57,63 @@ document.getElementById('projects').addEventListener('click',e=>{let b=e.target.
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});render(b.dataset.filter)});
 document.getElementById('close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{document.body.style.overflow=''});dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 if(document.getElementById('menu'))document.getElementById('menu').onclick=e=>{const n=document.getElementById('navlinks');const on=n.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',on);};document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navlinks').classList.remove('open');document.getElementById('menu').setAttribute('aria-expanded','false')}));
-if(document.getElementById('print'))document.getElementById('print').onclick=()=>window.print();if(document.getElementById('copy'))document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText('');document.getElementById('copy-status').textContent=' Email copied.'}catch{document.getElementById('copy-status').textContent=' Copy manually: '}};
+if(document.getElementById('print'))document.getElementById('print').onclick=()=>window.print();if(document.getElementById('copy'))document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText('jamilahva19@gmail.com');document.getElementById('copy-status').textContent=' Email copied.'}catch{document.getElementById('copy-status').textContent=' Copy manually: jamilahva19@gmail.com'}};
 render();
-const animatePortfolio=()=>{
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const cover=document.querySelector('.project-visual.voice');
- if(cover&&!cover.querySelector('.wave'))cover.insertAdjacentHTML('beforeend','<span class="wave" aria-hidden="true">'+'<i></i>'.repeat(19)+'</span>');
-};
-animatePortfolio();
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',animatePortfolio));
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-const entrances=new IntersectionObserver(entries=>entries.forEach(e=>{
- if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'});entrances.unobserve(e.target)}
-}));
-document.querySelectorAll('.section-head,.timeline article,.credential-grid article,.expert-grid article,.steps div,.contact-inner').forEach(el=>entrances.observe(el));
-new MutationObserver(records=>records.forEach(r=>{if(r.target.matches?.('output,#result'))r.target.animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'none'}],300)})).observe(document.body,{childList:true,subtree:true});
+
+// Intentional, finite motion; no effect conceals essential content.
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const motionDurations={fast:180,base:320,slow:560,stage:740};
+const entranceSelector='.section-head,.project,.brief,.timeline article,.credential-grid article,.expert-grid article,.steps div,.contact-inner';
+let entranceObserver=null;
+function observeEntrances(){
+ if(reduceMotion.matches||!('IntersectionObserver' in window))return;
+ if(!entranceObserver)entranceObserver=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     if(!entry.isIntersecting)return;
+     const el=entry.target; entranceObserver.unobserve(el);
+     const group=el.parentElement; const position=Array.from(group.children).indexOf(el);
+     el.animate([{opacity:.28,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:motionDurations.slow,delay:Math.min(position,3)*55,easing:'cubic-bezier(.2,.8,.2,1)'});
+   });
+ },{threshold:.10});
+ document.querySelectorAll(entranceSelector).forEach(el=>entranceObserver.observe(el));
+}
+observeEntrances();
+document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',observeEntrances));
+if(!reduceMotion.matches){
+ new MutationObserver(records=>{
+   const seen=new Set();
+   records.forEach(record=>{
+     const target=record.target;
+     if(target.matches?.('output,#result')&&!seen.has(target)){
+       seen.add(target);
+       target.animate([{opacity:.45,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:motionDurations.base,easing:'cubic-bezier(.2,.8,.2,1)'});
+     }
+   });
+ }).observe(document.body,{childList:true,subtree:true});
+}
+const flow=document.querySelector('.flow-showcase');
+if(flow){
+ const nodes=[...flow.querySelectorAll('.flow-node')],rail=flow.querySelector('.flow-rail i'),button=document.getElementById('flow-replay');
+ let timerIds=[];
+ const playFlow=()=>{
+   timerIds.forEach(clearTimeout);timerIds=[];
+   nodes.forEach(n=>n.classList.remove('flow-active','flow-done'));
+   rail.style.setProperty('--flow-progress','0');
+   if(reduceMotion.matches){
+     nodes.forEach(n=>n.classList.add('flow-done'));rail.style.setProperty('--flow-progress','1');return;
+   }
+   nodes.forEach((node,i)=>{timerIds.push(setTimeout(()=>{
+     nodes.forEach((n,j)=>{n.classList.toggle('flow-active',j===i);n.classList.toggle('flow-done',j<i)});
+     rail.style.setProperty('--flow-progress',String(i/(nodes.length-1)));
+   },i*870));});
+   timerIds.push(setTimeout(()=>{nodes.forEach(n=>{n.classList.remove('flow-active');n.classList.add('flow-done')});rail.style.setProperty('--flow-progress','1')},2610));
+ };
+ button.addEventListener('click',playFlow);
+ if('IntersectionObserver' in window){const flowObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){playFlow();flowObserver.disconnect()}},{threshold:.40});flowObserver.observe(flow)}else playFlow();
+}
+const readProgress=document.querySelector('.reading-progress i');
+if(readProgress&&!reduceMotion.matches){
+ let ticking=false;
+ const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;readProgress.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?scrollY/max:0))+')';ticking=false;};
+ updateProgress();window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress)}},{passive:true});
 }

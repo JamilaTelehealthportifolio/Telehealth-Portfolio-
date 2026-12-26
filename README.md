@@ -1,9 +1,7 @@
-# Jamila A. Basiru | Digital health and AI automation
+# Jamila A. Basiru | Project Library
 
-[Download the source ZIP](https://github.com/JamilaTelehealthportifolio/Telehealth-Portfolio-/archive/refs/heads/main.zip)
+[Portfolio](https://jamila-basiru-portfolio.jamila-a-bas-6269.chatgpt.site/#work) · [Download the source](https://github.com/JamilaTelehealthportifolio/Telehealth-Portfolio-/archive/refs/heads/main.zip)
 
-Extract the archive and open index.html in a browser. No login, API keys or installation required.
+Extract the ZIP and open index.html. The seven case studies, five interactive examples and project snapshots run locally without credentials. The portrait, CV and supplementary ZIP links use the hosted site. The examples use fictional inputs and do not access live services. The fitness trainer is a reconstruction.
 
-This code-only edition includes seven interactive case studies and five healthcare workflow examples. It omits the CV, portrait and workflow images. All examples use fictional data. The Voiceflow trainer is a reconstruction. No live accounts are connected.
-
-Edit app.js for project demonstrations, tools.js for the healthcare scenarios and style.css for responsive layout and motion.
+Edit app.js for cases, tools.js for scenarios, and style.css and motion.css for presentation.
